@@ -205,9 +205,21 @@ type UnknownBuiltinError struct {
 	Known []string
 }
 
+// Suggestions are the known names closest to the one written, for "did
+// you mean" (roadmap 12.4): at most MaxSuggestions names of Known that a
+// program can call, each within SuggestWithin edits of Name (one, for a
+// Name under six runes), closest first. The same Name and Known always
+// give the same ones.
+func (e *UnknownBuiltinError) Suggestions() []string {
+	return closest(e.Name, callable(e.Known))
+}
+
 func (e *UnknownBuiltinError) Error() string {
 	if len(e.Known) == 0 {
 		return fmt.Sprintf("unknown builtin %q (no builtins registered)", e.Name)
+	}
+	if q := didYouMean("", e.Suggestions()); q != "" {
+		return fmt.Sprintf("unknown builtin %q: %s (known: %s)", e.Name, q, strings.Join(e.Known, ", "))
 	}
 	return fmt.Sprintf("unknown builtin %q (known: %s)", e.Name, strings.Join(e.Known, ", "))
 }
