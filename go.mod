@@ -5,6 +5,7 @@ go 1.24.0
 require (
 	github.com/alecthomas/participle/v2 v2.1.1
 	github.com/heedle-ai/shuttle v0.0.0
+	github.com/heedle-ai/sley v0.0.0
 	github.com/heedle-ai/weft v0.0.0
 	go.temporal.io/sdk v1.41.1
 )
@@ -35,8 +36,9 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
-// Until weft and shuttle are published, build against sibling checkouts.
+// Until weft, shuttle and sley are published, build against sibling checkouts.
 replace (
 	github.com/heedle-ai/shuttle => ../shuttle
+	github.com/heedle-ai/sley => ../sley
 	github.com/heedle-ai/weft => ../weft
 )
