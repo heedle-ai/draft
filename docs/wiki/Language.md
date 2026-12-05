@@ -116,6 +116,8 @@ graph LR
 | `:backend` | `temporal` (or its synonym `sibyl`), `memory` | `temporal` |
 | `:mode` | `static`, `dynamic` | `static` |
 
+An option, backend or mode that isn't one of these is refused, naming the closest one that is ([did you mean](Getting-Started#did-you-mean)): `unknown option :bakend: did you mean :backend? (want :backend or :mode)`.
+
 Only `temporal` + `static` compiles. `memory` and `dynamic` are still accepted by the parser, for compatibility with agentscript programs, but `Compile` rejects them: `finalize: only the temporal backend is supported (got memory)`.
 
 A block takes exactly one body form. To run several things, wrap them in `pipe` or `par`.
