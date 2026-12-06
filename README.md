@@ -18,7 +18,7 @@ run, err := draft.Submit(ctx, temporalClient, p, client.StartWorkflowOptions{Tas
 Documentation: **[wiki](https://github.com/heedle-ai/draft/wiki)**
 
 ```bash
-go test -race ./...   # clone weft and shuttle next to this repo first
+go test -race ./...   # clone weft, shuttle and sley next to this repo first
 ```
 
 ## Provenance

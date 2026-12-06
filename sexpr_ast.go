@@ -164,7 +164,8 @@ func readBlockOptions(
 			mode = m
 		default:
 			return nil, backend, mode, fmt.Errorf(
-				"%s: unknown option :%s (want :backend or :mode)", key.Pos, key.Text)
+				"%s: unknown option :%s%s (want :backend or :mode)", key.Pos, key.Text,
+				meant(":", key.Text, "backend", "mode"))
 		}
 		items = items[2:]
 	}
@@ -182,7 +183,8 @@ func backendFromName(name string) (ast.Backend, error) {
 		return ast.BackendTemporal, nil
 	default:
 		return ast.BackendUnknown, fmt.Errorf(
-			"unknown backend %q (want memory, temporal, or sibyl)", name)
+			"unknown backend %q%s (want memory, temporal, or sibyl)", name,
+			meant("", name, "memory", "temporal", "sibyl"))
 	}
 }
 
@@ -194,7 +196,8 @@ func modeFromName(name string) (ast.Mode, error) {
 		return ast.ModeDynamic, nil
 	default:
 		return ast.ModeUnknown, fmt.Errorf(
-			"unknown mode %q (want static or dynamic)", name)
+			"unknown mode %q%s (want static or dynamic)", name,
+			meant("", name, "static", "dynamic"))
 	}
 }
 

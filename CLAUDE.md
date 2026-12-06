@@ -60,5 +60,5 @@ why the existing tool can't do it.
 - **Every documented program has a test**: `example_test.go` for compile
   output, `run_test.go` and `command_test.go` for end-to-end runs through
   shuttle's real workflow.
-- `go.mod` replaces weft and shuttle with `../weft` and `../shuttle` until
-  they are published; clone the repos as siblings.
+- `go.mod` replaces weft, shuttle and sley with `../weft`, `../shuttle` and
+  `../sley` until they are published; clone the repos as siblings.
